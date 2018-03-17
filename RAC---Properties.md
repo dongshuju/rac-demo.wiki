@@ -24,15 +24,15 @@
 
 * If merge RACObserve, any of userName and password changed, will call  flattenMap block.
 * If both userName and password changed, will call block twice.
-`[[[RACSignal
-          merge:@[RACObserve(self, userName),
-                  RACObserve(self, password)]
-           flattenMap:^(RACTuple *userNameAndPassword) {
-               RACTupleUnpack(NSString *userName, NSString *password) = userNameAndPassword;
-               return [self authenticateUserWithUserName:userName andPassword:password];
-           }]
-           deliverOn:RACScheduler.mainThreadScheduler]
-           subscribeError:^(NSError *error) {
-               // TODO: Propagate error
-           }];`
+> [[[RACSignal
+>           merge:@[RACObserve(self, userName),
+>                   RACObserve(self, password)]
+>            flattenMap:^(RACTuple *userNameAndPassword) {
+>                RACTupleUnpack(NSString *userName, NSString *password) = userNameAndPassword;
+>                return [self authenticateUserWithUserName:userName andPassword:password];
+>            }]
+>            deliverOn:RACScheduler.mainThreadScheduler]
+>            subscribeError:^(NSError *error) {
+>                // TODO: Propagate error
+>            }];
 
