@@ -28,3 +28,4 @@ signal 和 sequence 都是streams，他们共享很多相同的方法。Reactive
 
 > RACSequence 允许任意Cocoa集合在统一且显式地进行操作。
 
+> [Reactive​Cocoa](http://nshipster.cn/reactivecocoa/)
